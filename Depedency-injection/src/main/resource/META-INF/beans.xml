@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    
+    <bean id="hosp" class="com.spring.Depedency_injection.dto.Hospital">
+		<constructor-arg name="id" value="1" ></constructor-arg>
+		<constructor-arg name="name" value="City Hospital" ></constructor-arg>
+		<constructor-arg name="loc" value="Chennai" ></constructor-arg>
+		<constructor-arg name="list">
+			<list>
+				<ref bean="doc1" />
+				<ref bean="doc2" />
+			</list>
+		</constructor-arg>
+    </bean>
+	<bean id="doc1" class="com.spring.Depedency_injection.dto.Doctors">
+		<property name="id" value="1"></property>
+		<property name="name" value="Ramesh"></property>
+		<property name="qualifications">
+			<list>
+				<value>MBBS</value>
+				<value>BDS</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="doc2" class="com.spring.Depedency_injection.dto.Doctors">
+		<property name="id" value="2"></property>
+		<property name="name" value="Suresh"></property>
+		<property name="qualifications">
+			<list>
+				<value>MBBS</value>
+				<value>Surgeon</value>
+			</list>
+		</property>
+	</bean>
+		<!-- 
+	</bean>
+	<bean id="Car1" class="com.spring.Depedency_injection.dto.Car">
+		<property name="id" value="1"></property>
+		<property name="name" value="audi"></property>
+		<property name="price" value="50lakhs"></property>
+		<property name="engine" ref="eng1"></property>
+	</bean>
+	<bean id="eng1" class="com.spring.Depedency_injection.dto.Engine">
+		<property name="id" value="1"></property>
+		<property name="name" value="550cc"></property>
+		<property name="price" value="50k"></property>
+	</bean>
+	-->
+</beans>
+
+
